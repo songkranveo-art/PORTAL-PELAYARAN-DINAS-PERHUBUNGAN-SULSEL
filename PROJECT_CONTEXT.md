@@ -57,7 +57,7 @@ Dokumen konteks proyek (SOP Jalur Penuh / Dynamic Starter) agar setiap sesi peng
 ## 5. Catatan Operasional Penting
 - **Supabase Free Tier:** proyek otomatis *pause* jika tidak ada aktivitas database selama ~7 hari.
 - **Pendaftaran Admin:** pastikan opsi **Allow new users to sign up** tetap nonaktif di Supabase Authentication.
-- **BMKG Maritim Open Data (`api/weather.js`):** sekarang memakai endpoint **resmi JSON BMKG** `https://www.bmkg.go.id/publik/maritim/{code}` (rujukan GitHub `infoBMKG/data-maritim`) untuk seluruh 17 perairan & pelabuhan Sulsel (`P.AE.01–12`, `M.24`, `M.28`) lengkap dengan timeline 3 jam. Open-Meteo Marine hanya dipakai sebagai cadangan darurat bila endpoint resmi BMKG sedang tidak dapat diakses.
+- **BMKG Maritim Open Data (`api/weather.js`):** sekarang memakai endpoint **resmi JSON BMKG** `https://www.bmkg.go.id/publik/maritim/{code}` (rujukan GitHub `infoBMKG/data-maritim`) untuk seluruh **22 lokasi Sulsel** (15 perairan: `P.AE.01–13`, `M.24`, `M.28` + 7 pelabuhan — **100% coverage resmi Sulawesi Selatan**) lengkap dengan timeline 3 jam. Open-Meteo Marine hanya dipakai sebagai cadangan darurat bila endpoint resmi BMKG sedang tidak dapat diakses.
 - **Ikon Cuaca Animasi:** menggunakan Meteocons SVG (`@bybas/weather-icons` / GitHub `basmilius/meteocons`) lewat `cdn.jsdelivr.net`.
 - **PDF Dokumen Resmi:** mengarah langsung ke URL PDF resmi `maritim.bmkg.go.id` (dengan fallback `302` di `/api/download`).
 - **Basarnas Makassar RSS (`makassar.basarnas.go.id/feed`):** saat ini menutup koneksi dari luar; fallback otomatis ke Google News RSS aktif.
