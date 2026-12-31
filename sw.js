@@ -1,5 +1,5 @@
 // Service worker — Portal Pelayaran & Cuaca Maritim Sulsel
-const CACHE = 'maritim-sulsel-v32';
+const CACHE = 'maritim-sulsel-v33';
 const SHELL = [
   '/',
   '/index.html',
