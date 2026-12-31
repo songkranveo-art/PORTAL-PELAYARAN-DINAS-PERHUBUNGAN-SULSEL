@@ -20,6 +20,9 @@
     },
     "api/sar-news.js": {
       "maxDuration": 10
+    },
+    "api/air.js": {
+      "maxDuration": 10
     }
   },
   "headers": [

@@ -23,6 +23,7 @@ Dokumen konteks proyek (SOP Jalur Penuh / Dynamic Starter) agar setiap sesi peng
 │   ├── forecast.js               # Prakiraan 3 hari BMKG (api.bmkg.go.id)
 │   ├── quake.js                  # Gempa bumi BMKG (data.bmkg.go.id)
 │   ├── warning.js                # Peringatan dini cuaca CAP BMKG (www.bmkg.go.id)
+│   ├── air.js                    # Kualitas udara PM2.5 BMKG (infoBMKG/data-pm25, Stasiun Maros)
 │   ├── sar-news.js               # Utama: Basarnas Makassar RSS | Fallback: Google News RSS
 │   ├── ports.js                  # Titik pelabuhan Kemenhub/BIG
 │   └── download.js               # Proxy unduhan PDF resmi BMKG
