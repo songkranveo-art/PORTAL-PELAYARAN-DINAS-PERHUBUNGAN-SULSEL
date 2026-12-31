@@ -35,7 +35,8 @@ module.exports = async (req, res) => {
       headers: { 'User-Agent': 'Portal-Cuaca-Dishub-Sulsel/1.0' },
     }, 12000);
     if (!response.ok) {
-      return res.status(502).send('Dokumen BMKG sedang tidak dapat diambil.');
+      res.setHeader('Cache-Control', 'no-store');
+      return res.redirect(302, source.url);
     }
 
     const data = Buffer.from(await response.arrayBuffer());
@@ -44,6 +45,7 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).send(data);
   } catch (error) {
-    return res.status(502).send('Terjadi kendala saat mengambil dokumen BMKG.');
+    res.setHeader('Cache-Control', 'no-store');
+    return res.redirect(302, source.url);
   }
 };
