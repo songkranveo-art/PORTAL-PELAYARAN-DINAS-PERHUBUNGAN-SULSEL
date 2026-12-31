@@ -1,48 +1,27 @@
-const SOURCES = {
-  'Perairan Makassar': 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-makassar',
-  'Perairan Barru': 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-barru',
-  'Perairan Pangkep': 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-pangkep',
-  'Selat Makassar bagian selatan': 'https://maritim.bmkg.go.id/cuaca/perairan/selat-makassar-bagian-selatan',
-  'Teluk Bone': 'https://maritim.bmkg.go.id/cuaca/perairan/teluk-bone',
-  'Perairan Bulukumba': 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-bulukumba',
-  'Perairan Laut Jeneponto': 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-jeneponto',
-  'Perairan Bone': 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-bone',
-  'Perairan Luwu (Luwu Timur)': 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-luwu',
-  'Perairan Kep. Selayar': 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-kep-selayar',
-  'Pelabuhan Soekarno Hatta - Makassar': 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-soekarno-hatta-makassar',
-  'Pelabuhan Garongkong - Barru': 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-garongkong-barru',
-  'Pelabuhan Nusantara - Pare Pare': 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-nusantara-pare-pare',
-  'Pelabuhan Bajoe - Bone': 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-bajoe-bone',
-  'Pelabuhan Bira - Bulukumba': 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-bira-bulukumba',
-  'Pelabuhan Pamatata - Selayar': 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-pamatata-selayar',
-  'Pelabuhan Maccini Baji - Pangkep': 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-maccini-baji-pangkajene-kepulauan',
+// Data Cuaca Maritim Terbuka BMKG (resmi, JSON):
+// Referensi resmi: https://github.com/infoBMKG/data-maritim
+// Endpoint: https://www.bmkg.go.id/publik/maritim/{code}
+// Wajib mencantumkan BMKG (Badan Meteorologi, Klimatologi, dan Geofisika) sebagai sumber data.
+
+const BMKG_CODES = {
+  'Perairan Makassar': { code: 'P.AE.04', webUrl: 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-makassar' },
+  'Perairan Barru': { code: 'P.AE.02', webUrl: 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-barru' },
+  'Perairan Pangkep': { code: 'P.AE.03', webUrl: 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-pangkep' },
+  'Selat Makassar bagian selatan': { code: 'M.24', webUrl: 'https://maritim.bmkg.go.id/cuaca/perairan/selat-makassar-bagian-selatan' },
+  'Teluk Bone': { code: 'M.28', webUrl: 'https://maritim.bmkg.go.id/cuaca/perairan/teluk-bone' },
+  'Perairan Bulukumba': { code: 'P.AE.06', webUrl: 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-bulukumba' },
+  'Perairan Laut Jeneponto': { code: 'P.AE.05', webUrl: 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-jeneponto' },
+  'Perairan Bone': { code: 'P.AE.10', webUrl: 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-bone' },
+  'Perairan Luwu (Luwu Timur)': { code: 'P.AE.12', webUrl: 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-luwu' },
+  'Perairan Kep. Selayar': { code: 'P.AE.07', webUrl: 'https://maritim.bmkg.go.id/cuaca/perairan/perairan-kep-selayar' },
+  'Pelabuhan Soekarno Hatta - Makassar': { code: 'P.AE.04', webUrl: 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-soekarno-hatta-makassar' },
+  'Pelabuhan Garongkong - Barru': { code: 'P.AE.02', webUrl: 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-garongkong-barru' },
+  'Pelabuhan Nusantara - Pare Pare': { code: 'P.AE.01', webUrl: 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-nusantara-pare-pare' },
+  'Pelabuhan Bajoe - Bone': { code: 'P.AE.10', webUrl: 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-bajoe-bone' },
+  'Pelabuhan Bira - Bulukumba': { code: 'P.AE.06', webUrl: 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-bira-bulukumba' },
+  'Pelabuhan Pamatata - Selayar': { code: 'P.AE.07', webUrl: 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-pamatata-selayar' },
+  'Pelabuhan Maccini Baji - Pangkep': { code: 'P.AE.03', webUrl: 'https://maritim.bmkg.go.id/cuaca/pelabuhan/pelabuhan-maccini-baji-pangkajene-kepulauan' },
 };
-
-function cleanHtml(html) {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;|&#160;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function category(meters) {
-  if (meters > 6) return 'EKSTREM';
-  if (meters >= 4) return 'SANGAT TINGGI';
-  if (meters >= 2.5) return 'TINGGI';
-  if (meters >= 1.25) return 'SEDANG';
-  if (meters >= 0.5) return 'RENDAH';
-  return 'TENANG';
-}
-
-function statusFor(meters) {
-  if (meters >= 2.5) return { label: 'TUNDA', tone: 'red', note: 'Gelombang tinggi — periksa arahan otoritas.' };
-  if (meters >= 1.25) return { label: 'WASPADA', tone: 'amber', note: 'Gelombang sedang — pantau pembaruan BMKG.' };
-  return { label: 'AMAN', tone: 'green', note: 'Kondisi rendah/tenang — tetap pantau pembaruan.' };
-}
 
 const COORDS = {
   'Perairan Makassar': [-5.18, 119.30],
@@ -80,6 +59,97 @@ function wmoWeather(code) {
   if (code === 82) return 'Hujan Lebat';
   if (code >= 95) return 'Petir';
   return 'Berawan';
+}
+
+function category(meters) {
+  if (meters > 6) return 'EKSTREM';
+  if (meters >= 4) return 'SANGAT TINGGI';
+  if (meters >= 2.5) return 'TINGGI';
+  if (meters >= 1.25) return 'SEDANG';
+  if (meters >= 0.5) return 'RENDAH';
+  return 'TENANG';
+}
+
+function statusFor(meters) {
+  if (meters >= 2.5) return { label: 'TUNDA', tone: 'red', note: 'Gelombang tinggi — periksa arahan otoritas.' };
+  if (meters >= 1.25) return { label: 'WASPADA', tone: 'amber', note: 'Gelombang sedang — pantau pembaruan BMKG.' };
+  return { label: 'AMAN', tone: 'green', note: 'Kondisi rendah/tenang — tetap pantau pembaruan.' };
+}
+
+function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+}
+
+function pickCurrentIndex(slots) {
+  const now = Date.now();
+  let bestIdx = 0;
+  let bestDiff = Infinity;
+  for (let i = 0; i < slots.length; i++) {
+    const raw = slots[i].utc_datetime ? (slots[i].utc_datetime + 'Z') : slots[i].local_datetime;
+    const t = Date.parse(raw);
+    if (!Number.isFinite(t)) continue;
+    const diff = Math.abs(t - now);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestIdx = i;
+    }
+  }
+  return bestIdx;
+}
+
+async function fetchBmkgOfficial(location, meta) {
+  const apiUrl = `https://www.bmkg.go.id/publik/maritim/${encodeURIComponent(meta.code)}`;
+  const response = await fetchWithTimeout(apiUrl, {
+    headers: { 'User-Agent': 'Portal-Cuaca-Dishub-Sulsel/1.0' },
+  }, 6000);
+  if (!response.ok) throw new Error(`BMKG publik/maritim ${response.status}`);
+  const data = await response.json();
+  const slots = Array.isArray(data && data.forecast) ? data.forecast : [];
+  if (!slots.length) throw new Error('Data prakiraan maritim BMKG kosong.');
+
+  const idx = pickCurrentIndex(slots);
+  const cur = slots[idx] || slots[0];
+  const waveMeters = Number(cur.wave_height);
+  if (!Number.isFinite(waveMeters)) throw new Error('Tinggi gelombang tidak valid.');
+
+  const nextSlots = slots.slice(idx, idx + 6).map((s) => ({
+    time: s.local_datetime ? String(s.local_datetime).slice(11, 16) : '',
+    date: s.local_datetime ? String(s.local_datetime).slice(0, 10) : '',
+    wave: Number.isFinite(Number(s.wave_height)) ? Number(s.wave_height) : null,
+    wind: Number.isFinite(Number(s.wind_speed)) ? Number(s.wind_speed) : null,
+    windFrom: s.wind_from || null,
+    weather: s.weather || null,
+  }));
+
+  const status = statusFor(waveMeters);
+  const warnText = waveMeters >= 1.25
+    ? `BMKG ${data.name || location}: gelombang ${waveMeters.toFixed(1)} m (${cur.wave_cat || category(waveMeters)}). Tetap ikuti arahan Syahbandar.`
+    : null;
+
+  return {
+    location,
+    sourceUrl: meta.webUrl,
+    source: 'BMKG — Data Cuaca Maritim Terbuka',
+    bmkgCode: data.code || meta.code,
+    bmkgArea: data.name || null,
+    fallback: false,
+    fetchedAt: new Date().toISOString(),
+    wave: { meters: waveMeters, category: String(cur.wave_cat || category(waveMeters)).toUpperCase() },
+    wind: { direction: String(cur.wind_from || 'Tidak diketahui').trim(), knots: Number(cur.wind_speed) || 0 },
+    weather: cur.weather || 'Lihat sumber BMKG',
+    temperature: Number.isFinite(Number(cur.temp_avg)) ? Number(cur.temp_avg) : null,
+    humidity: Number.isFinite(Number(cur.rh_avg)) ? Number(cur.rh_avg) : null,
+    period: cur.local_datetime ? `Valid: ${String(cur.local_datetime).replace('T', ' ').slice(0, 16)} WITA` : null,
+    gust: Number.isFinite(Number(cur.wind_gust)) ? Number(cur.wind_gust) : null,
+    current: (cur.current_to && Number.isFinite(Number(cur.current_speed)))
+      ? { direction: String(cur.current_to).trim(), knots: Math.round(Number(cur.current_speed) * 100) / 100 }
+      : null,
+    warning: warnText,
+    status,
+    timeline: nextSlots,
+  };
 }
 
 async function fetchOpenMeteoFallback(location, sourceUrl) {
@@ -123,53 +193,22 @@ async function fetchOpenMeteoFallback(location, sourceUrl) {
     current: currentKnots != null ? { direction: degToDirection(mc.ocean_current_direction), knots: currentKnots } : null,
     warning: null,
     status: statusFor(waveMeters),
+    timeline: [],
   };
-}
-
-function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
 module.exports = async (req, res) => {
   const location = req.query?.location || 'Perairan Makassar';
-  const sourceUrl = Object.prototype.hasOwnProperty.call(SOURCES, location) ? SOURCES[location] : null;
-  if (!sourceUrl) return res.status(400).json({ error: 'Lokasi tidak didukung.' });
+  const meta = Object.prototype.hasOwnProperty.call(BMKG_CODES, location) ? BMKG_CODES[location] : null;
+  if (!meta) return res.status(400).json({ error: 'Lokasi tidak didukung.' });
 
   try {
-    const response = await fetchWithTimeout(sourceUrl, { headers: { 'User-Agent': 'Portal-Cuaca-Sulsel/1.0' } }, 4500);
-    if (!response.ok) throw new Error(`BMKG returned ${response.status}`);
-    const text = cleanHtml(await response.text());
-    const waveMatch = text.match(/Gelombang\s+([0-9]+(?:[.,][0-9]+)?)\s*m\s*(Tenang|Rendah|Sedang|Tinggi|Sangat Tinggi|Ekstrem)?/i);
-    const windMatch = text.match(/Angin dari\s+([A-Za-z ]+?)\s+([0-9]+)\s*kt/i);
-    const weatherMatch = text.match(/\b(Cerah Berawan|Berawan Tebal|Hujan Ringan|Hujan Sedang|Hujan Lebat|Cerah|Berawan|Petir)\b/i);
-    const tempMatch = text.match(/([0-9]{2})\s*°C\s*([0-9]{2,3})%\s*RH/i);
-    const periodMatch = text.match(/Periode Valid:\s*(.{0,120}?)(?:Download PDF|Suhu & Kelembaban|Angin dari)/i);
-    const gustMatch = text.match(/Hembusan:\s*([0-9]+)\s*kt/i);
-    const currentMatch = text.match(/Arus ke\s+([A-Za-z ]+?)\s+([0-9]+(?:[.,][0-9]+)?)\s*Knots/i);
-    const warningMatch = text.match(/Terdapat potensi[\s\S]*?(?:otoritas setempat|arahan dari[^.]*)\./i);
-
-    if (!waveMatch || !windMatch) throw new Error('Format data BMKG berubah atau data belum tersedia.');
-    const waveMeters = Number(waveMatch[1].replace(',', '.'));
-    const status = statusFor(waveMeters);
+    const official = await fetchBmkgOfficial(location, meta);
     res.setHeader('Cache-Control', 'public, s-maxage=900, max-age=300');
-    return res.status(200).json({
-      location, sourceUrl, source: 'BMKG Maritim', fallback: false, fetchedAt: new Date().toISOString(),
-      wave: { meters: waveMeters, category: waveMatch[2]?.toUpperCase() || category(waveMeters) },
-      wind: { direction: windMatch[1].trim(), knots: Number(windMatch[2]) },
-      weather: weatherMatch?.[1] || 'Lihat sumber BMKG',
-      temperature: tempMatch ? Number(tempMatch[1]) : null,
-      humidity: tempMatch ? Number(tempMatch[2]) : null,
-      period: periodMatch?.[1]?.trim() || null,
-      gust: gustMatch ? Number(gustMatch[1]) : null,
-      current: currentMatch ? { direction: currentMatch[1].trim(), knots: Number(currentMatch[2].replace(',', '.')) } : null,
-      warning: warningMatch ? warningMatch[0].replace(/\s+/g, ' ').trim() : null,
-      status,
-    });
+    return res.status(200).json(official);
   } catch (error) {
     try {
-      const backup = await fetchOpenMeteoFallback(location, sourceUrl);
+      const backup = await fetchOpenMeteoFallback(location, meta.webUrl);
       res.setHeader('Cache-Control', 'public, s-maxage=600, max-age=300');
       return res.status(200).json(backup);
     } catch (fallbackError) {

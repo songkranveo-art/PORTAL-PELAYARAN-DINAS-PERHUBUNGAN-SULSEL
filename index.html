@@ -105,6 +105,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highli
 @media(max-width:420px){.hero-phinisi svg{opacity:.58}.hero-phinisi canvas.ph-fx{opacity:.6}}
 @media(prefers-reduced-motion:reduce){.hero-phinisi .ph-rays,.hero-phinisi .ph-lantern,.hero-phinisi .ph-porthole,.hero-phinisi.is-boost .ph-ripple{animation:none!important}.hero-phinisi canvas.ph-fx{display:none!important}}
 
+/* Modern BMKG 3-hour marine timeline & Meteocons SVG icons */
+.wave-tl{display:grid;gap:6px;margin:10px 0 12px;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(4,24,39,.48)}
+.wave-tl[hidden]{display:none!important}
+.wave-tl-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);letter-spacing:.02em}
+.wave-tl-head b{color:var(--cyan);font-weight:800}
+.wave-tl-row{display:grid;grid-template-columns:repeat(6,minmax(52px,1fr));gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.wt-slot{display:grid;justify-items:center;gap:3px;padding:6px 4px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(183,241,255,.1);text-align:center}
+.wt-slot.now{background:rgba(66,195,244,.14);border-color:rgba(99,229,225,.4)}
+.wt-time{font-size:10px;font-weight:700;color:var(--muted)}
+.wt-ico{width:28px;height:28px;display:block}
+.wt-bar{width:6px;height:22px;border-radius:99px;background:rgba(255,255,255,.08);display:flex;align-items:flex-end;overflow:hidden}
+.wt-bar i{display:block;width:100%;border-radius:99px;background:linear-gradient(180deg,#63e5e1,#4ce0a4)}
+.wt-bar.amber i{background:linear-gradient(180deg,#ffe08a,#f0a400)}
+.wt-bar.red i{background:linear-gradient(180deg,#ff9aa7,#e95364)}
+.wt-wave{font-size:11px;font-weight:800;color:var(--text);line-height:1}
+.wt-wind{font-size:9.5px;color:var(--muted);line-height:1}
+.fc3-ico{width:34px;height:34px;display:block;flex:0 0 34px}
+
 /* Summary mini cards symmetry fix */
 .summary-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important}
 .summary-stats div{display:flex!important;flex-direction:column!important;justify-content:space-between!important;min-height:74px!important;padding:11px 10px!important}
@@ -663,7 +681,7 @@ body:not(.leaflet-loaded) .leaflet-control-container{display:none}
     <path d="M-180 314 C -40 294, 85 328, 215 308 C 345 288, 465 326, 595 306 C 725 286, 845 322, 975 302 C 1030 294, 1080 308, 1120 304" stroke="#E2FEFD" stroke-opacity="0.68" stroke-width="2.1"/>
   </g>
 </g>
-</svg><canvas class="ph-fx" id="phFx"></canvas></div></div><aside class="summary"><h2>Pembaruan data</h2><p>Nilai kondisi laut diambil melalui sumber BMKG saat halaman dibuka.</p><div class="compass-row"><div class="compass" aria-hidden="true"><i class="needle" id="needle"></i></div><div><div class="live" id="live"><b>●</b> Menyiapkan data BMKG…</div><strong id="windDir">—</strong><div class="sub">arah angin terpantau</div></div></div><div class="marine-anim" aria-hidden="true"><span class="sun"></span><span class="boat">⛵</span><span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span></div><div class="summary-stats" aria-label="Ringkasan kondisi laut"><div><small>Lokasi</small><b id="heroLocation">—</b></div><div><small>Gelombang</small><b id="heroWave">— m</b></div><div><small>Cuaca</small><b id="heroWeather">—</b></div><div><small>Status</small><b id="heroStatus">—</b></div></div><p class="summary-note">Cek cuaca, gelombang, dan dokumen resmi sebelum berlayar.</p></aside></section>
+</svg><canvas class="ph-fx" id="phFx"></canvas></div></div><aside class="summary"><h2>Pembaruan data</h2><p>Nilai kondisi laut diambil melalui sumber BMKG saat halaman dibuka.</p><div class="compass-row"><div class="compass" aria-hidden="true"><i class="needle" id="needle"></i></div><div><div class="live" id="live"><b>●</b> Menyiapkan data BMKG…</div><strong id="windDir">—</strong><div class="sub">arah angin terpantau</div></div></div><div class="wave-tl" id="waveTimeline" hidden aria-label="Prakiraan gelombang 3 jam BMKG"><div class="wave-tl-head"><span>Prakiraan 3 jam</span><b id="waveTlCode">BMKG</b></div><div class="wave-tl-row" id="waveTlRow"></div></div><div class="marine-anim" aria-hidden="true" hidden><span class="sun"></span><span class="boat">⛵</span><span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span></div><div class="summary-stats" aria-label="Ringkasan kondisi laut"><div><small>Lokasi</small><b id="heroLocation">—</b></div><div><small>Gelombang</small><b id="heroWave">— m</b></div><div><small>Cuaca</small><b id="heroWeather">—</b></div><div><small>Status</small><b id="heroStatus">—</b></div></div><p class="summary-note">Cek cuaca, gelombang, dan dokumen resmi sebelum berlayar.</p></aside></section>
 <section class="services-wrap" id="layanan" aria-label="Layanan"><button class="service-toggle" id="servicesToggle" type="button" aria-expanded="false" aria-controls="servicesGrid"><span class="service-icon st-icon">🧭</span><span class="st-text"><b>Layanan Maritim</b><small>SOS Darurat · Tiket Seaplane · Jadwal Kapal · Peraturan</small></span><span class="st-count">4</span><span class="st-chev" aria-hidden="true">▾</span></button><div class="services" id="servicesGrid" data-open="false"><button class="service" id="sosBtn" type="button"><span class="service-icon">🆘</span><span><b>SOS Darurat Laut</b><small>Fitur verifikasi sedang dikembangkan</small></span><span class="tag">SEGERA HADIR</span></button><button class="service" id="ticketBtn" type="button"><span class="service-icon">🛩️</span><span><b>Tiket Seaplane Sulsel</b><small>Konektivitas udara–laut antarpulau</small></span><span class="tag">SEGERA HADIR</span></button><button class="service" id="scheduleBtn" type="button"><span class="service-icon">🛳️</span><span><b>Jadwal Kapal</b><small>Informasi jadwal layanan pelayaran</small></span><span class="tag">KEMENHUB</span></button><button class="service" id="regulationBtn" type="button"><span class="service-icon">📘</span><span><b>Peraturan Maritim</b><small>Ringkasan regulasi dan dokumen resmi</small></span><span class="tag">JDIH</span></button></div></section>
 <section class="announce-panel" id="pengumuman" aria-labelledby="pengumumanTitle">
   <div class="panel-head"><div><h2 id="pengumumanTitle">📣 Pengumuman Maritim</h2><p class="sub">Info Layanan Masyarakat.</p></div><span class="status amber">Live</span></div>
@@ -1068,7 +1086,45 @@ function display(d,origin='Data BMKG'){const s=$('status');s.textContent=d.statu
 function renderSeaExtra(d){const ex=$('seaExtra');if(!ex)return;const chips=[];if(d.current&&d.current.direction)chips.push('🌀 Arus '+d.current.direction+' '+d.current.knots+' kn');if(d.gust)chips.push('💨 Hembusan '+d.gust+' kt');if(d.temperature!=null)chips.push('🌡️ '+d.temperature+'°C');if(d.humidity!=null)chips.push('💧 '+d.humidity+'% RH');ex.innerHTML=chips.map(c=>'<span class="chip">'+escapeHtml(c)+'</span>').join('');const w=$('waveWarn');if(w){if(d.warning){w.textContent='⚠️ '+d.warning;w.hidden=false}else{w.hidden=true}}}
 function showFallback(note){const d=fallback[loc.value];display({status:d[0],tone:d[1],note:note||d[2],wave:d[3],category:d[4],wind:d[5],direction:d[6],weather:d[7]},'Data perkiraan');}
 function formatWita(iso){return new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'}).format(new Date(iso))+' WITA'}
-async function loadWeather(){const place=loc.value;wx=null;$('live').innerHTML='<b>●</b> Memuat data BMKG…';showFallback('Memuat pembaruan…');try{const r=await fetch('/api/weather?location='+encodeURIComponent(place));const x=await r.json();if(!r.ok)throw Error(x.error);const isBackup=!!x.fallback;const srcLabel=isBackup?'Referensi sementara (non-BMKG)':'Data BMKG';display({status:x.status.label,tone:x.status.tone,note:isBackup?'Referensi Open-Meteo Marine (non-BMKG) — verifikasi di BMKG Maritim.':x.status.note,wave:x.wave.meters,category:x.wave.category,wind:x.wind.knots,direction:x.wind.direction,weather:x.weather,gust:x.gust,current:x.current,warning:x.warning,temperature:x.temperature,humidity:x.humidity},srcLabel);wx=x;if(isBackup){const bmkgUrl=x.sourceUrl||'https://maritim.bmkg.go.id/';$('live').innerHTML='<b style="color:var(--amber)">●</b> Referensi non-BMKG: '+formatWita(x.fetchedAt)+' · <a href="'+escapeHtml(bmkgUrl)+'" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline;font-weight:700">Verifikasi di BMKG Maritim ↗</a>';const w=$('waveWarn');if(w&&!x.warning){w.textContent='ℹ️ Akses otomatis ke maritim.bmkg.go.id sedang dibatasi (403). Angka di atas adalah referensi sementara non-BMKG — silakan verifikasi lewat tautan BMKG Maritim resmi.';w.hidden=false}}else{$('live').innerHTML='<b>●</b> Data BMKG: '+formatWita(x.fetchedAt)}}catch(e){showFallback('Data live belum tersedia. Gunakan dokumen BMKG sebagai rujukan.');$('live').innerHTML='<b style="color:var(--amber)">●</b> Data BMKG belum tersedia · <a href="https://maritim.bmkg.go.id/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline;font-weight:700">Buka BMKG Maritim ↗</a>'}}
+const METEOCONS='https://cdn.jsdelivr.net/npm/@bybas/weather-icons@latest/production/fill/all/';
+function meteoName(text){
+  const t=String(text||'').toLowerCase();
+  if(/petir|badai/.test(t))return 'thunderstorms-rain';
+  if(/hujan lebat|hujan sangat lebat/.test(t))return 'rain';
+  if(/hujan sedang|hujan ringan|hujan/.test(t))return 'partly-cloudy-day-rain';
+  if(/kabut|asap|udara kabur/.test(t))return 'fog';
+  if(/berawan tebal|mendung/.test(t))return 'overcast';
+  if(/cerah berawan/.test(t))return 'partly-cloudy-day';
+  if(/berawan/.test(t))return 'cloudy';
+  if(/cerah/.test(t))return 'clear-day';
+  return 'partly-cloudy-day';
+}
+function meteoImg(text,cls){
+  const url=METEOCONS+meteoName(text)+'.svg';
+  const alt=escapeHtml(text||'Cuaca');
+  return '<img class="'+cls+'" src="'+url+'" alt="'+alt+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">';
+}
+function renderWaveTimeline(x){
+  const box=$('waveTimeline'),row=$('waveTlRow'),codeEl=$('waveTlCode');
+  if(!box||!row)return;
+  const list=(x&&Array.isArray(x.timeline))?x.timeline:[];
+  if(!list.length){box.hidden=true;return}
+  if(codeEl)codeEl.textContent=x.bmkgCode?('BMKG · '+x.bmkgCode):'BMKG';
+  row.innerHTML=list.map((s,i)=>{
+    const w=Number.isFinite(s.wave)?s.wave:0;
+    const h=Math.max(18,Math.min(100,Math.round((w/2.8)*100)));
+    const cls=w>=2.5?'red':w>=1.25?'amber':'';
+    return '<div class="wt-slot'+(i===0?' now':'')+'">'+
+      '<span class="wt-time">'+(i===0?'Kini':escapeHtml(s.time||'—'))+'</span>'+
+      meteoImg(s.weather,'wt-ico')+
+      '<span class="wt-bar '+cls+'"><i style="height:'+h+'%"></i></span>'+
+      '<span class="wt-wave">'+w.toFixed(1)+' m</span>'+
+      '<span class="wt-wind">'+(s.wind!=null?s.wind+' kt':'—')+'</span>'+
+    '</div>';
+  }).join('');
+  box.hidden=false;
+}
+async function loadWeather(){const place=loc.value;wx=null;$('live').innerHTML='<b>●</b> Memuat data BMKG…';showFallback('Memuat pembaruan…');try{const r=await fetch('/api/weather?location='+encodeURIComponent(place));const x=await r.json();if(!r.ok)throw Error(x.error);const isBackup=!!x.fallback;const srcLabel=isBackup?'Referensi sementara (non-BMKG)':'Data BMKG';display({status:x.status.label,tone:x.status.tone,note:isBackup?'Referensi Open-Meteo Marine (non-BMKG) — verifikasi di BMKG Maritim.':x.status.note,wave:x.wave.meters,category:x.wave.category,wind:x.wind.knots,direction:x.wind.direction,weather:x.weather,gust:x.gust,current:x.current,warning:x.warning,temperature:x.temperature,humidity:x.humidity},srcLabel);wx=x;renderWaveTimeline(x);if(isBackup){const bmkgUrl=x.sourceUrl||'https://maritim.bmkg.go.id/';$('live').innerHTML='<b style="color:var(--amber)">●</b> Referensi non-BMKG: '+formatWita(x.fetchedAt)+' · <a href="'+escapeHtml(bmkgUrl)+'" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline;font-weight:700">Verifikasi di BMKG Maritim ↗</a>';const w=$('waveWarn');if(w&&!x.warning){w.textContent='ℹ️ Data resmi BMKG Maritim sedang tidak dapat diakses. Angka di atas adalah referensi sementara non-BMKG — silakan verifikasi lewat tautan BMKG Maritim resmi.';w.hidden=false}}else{const codeTag=x.bmkgCode?(' ('+escapeHtml(x.bmkgCode)+')'):'';$('live').innerHTML='<b>●</b> Data BMKG'+codeTag+': '+formatWita(x.fetchedAt)}}catch(e){showFallback('Data live belum tersedia. Gunakan dokumen BMKG sebagai rujukan.');renderWaveTimeline(null);$('live').innerHTML='<b style="color:var(--amber)">●</b> Data BMKG belum tersedia · <a href="https://maritim.bmkg.go.id/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline;font-weight:700">Buka BMKG Maritim ↗</a>'}}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)}
 function waShare(m){const url='https://wa.me/?text='+encodeURIComponent(m);if(navigator.share){navigator.share({text:m}).catch(()=>openWa(url,m));return}openWa(url,m)}
 function openWa(url,m){let w=null;try{w=window.open(url,'_blank','noopener')}catch(e){}if(!w){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(()=>toast('Ringkasan disalin ke papan klip')).catch(()=>{window.location.href=url})}else{window.location.href=url}}}
@@ -1309,7 +1365,8 @@ function renderForecast(data){
     var temps=(d.slots||[]).map(function(x){return x.temperature}).filter(function(t){return typeof t==='number'});
     var range=temps.length?(Math.min.apply(null,temps)+'\u2013'+Math.max.apply(null,temps)+'\u00b0C'):'';
     var wind=s.windSpeed!=null?('Angin '+(s.windFrom?s.windFrom+' ':'')+s.windSpeed+' km/j'):'';
-    return '<div class="fc3-day"><span aria-hidden="true">'+icon(s.weather)+'</span><div><b>'+esc(dayLabel(d.date,i))+'</b>'+
+    var ico=(typeof meteoImg==='function')?meteoImg(s.weather,'fc3-ico'):'<span aria-hidden="true">'+icon(s.weather)+'</span>';
+    return '<div class="fc3-day">'+ico+'<div><b>'+esc(dayLabel(d.date,i))+'</b>'+
       '<small>'+esc(s.weather||'\u2014')+'</small><small>'+esc([range,wind].filter(Boolean).join(' \u00b7 '))+'</small></div></div>'
   }).join('');
   if(meta){var pl=data.place||{};var where=[pl.kecamatan,pl.kotkab].filter(Boolean).join(', ')||data.area||'';meta.textContent=(where?where+' \u00b7 ':'')+'Sumber BMKG'}

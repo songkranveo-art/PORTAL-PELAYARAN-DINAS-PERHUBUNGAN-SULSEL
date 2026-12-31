@@ -19,7 +19,7 @@ Dokumen konteks proyek (SOP Jalur Penuh / Dynamic Starter) agar setiap sesi peng
 ├── sitemap.xml                   # Peta situs publik
 ├── api/
 │   ├── config.js                 # Ekspos SUPABASE_URL & SUPABASE_ANON_KEY (publik)
-│   ├── weather.js                # Utama: BMKG Maritim | Fallback: Open-Meteo Marine
+│   ├── weather.js                # Utama: BMKG publik/maritim JSON | Fallback: Open-Meteo Marine
 │   ├── forecast.js               # Prakiraan 3 hari BMKG (api.bmkg.go.id)
 │   ├── quake.js                  # Gempa bumi BMKG (data.bmkg.go.id)
 │   ├── warning.js                # Peringatan dini cuaca CAP BMKG (www.bmkg.go.id)
@@ -56,5 +56,7 @@ Dokumen konteks proyek (SOP Jalur Penuh / Dynamic Starter) agar setiap sesi peng
 ## 5. Catatan Operasional Penting
 - **Supabase Free Tier:** proyek otomatis *pause* jika tidak ada aktivitas database selama ~7 hari.
 - **Pendaftaran Admin:** pastikan opsi **Allow new users to sign up** tetap nonaktif di Supabase Authentication.
-- **BMKG Maritim (`maritim.bmkg.go.id`):** saat ini memblokir request server non-browser (`403 Forbidden`). Solusi permanen: ajukan akses API resmi ke BMKG / Stasiun Meteorologi Maritim Paotere Makassar.
+- **BMKG Maritim Open Data (`api/weather.js`):** sekarang memakai endpoint **resmi JSON BMKG** `https://www.bmkg.go.id/publik/maritim/{code}` (rujukan GitHub `infoBMKG/data-maritim`) untuk seluruh 17 perairan & pelabuhan Sulsel (`P.AE.01–12`, `M.24`, `M.28`) lengkap dengan timeline 3 jam. Open-Meteo Marine hanya dipakai sebagai cadangan darurat bila endpoint resmi BMKG sedang tidak dapat diakses.
+- **Ikon Cuaca Animasi:** menggunakan Meteocons SVG (`@bybas/weather-icons` / GitHub `basmilius/meteocons`) lewat `cdn.jsdelivr.net`.
+- **PDF Dokumen Resmi:** mengarah langsung ke URL PDF resmi `maritim.bmkg.go.id` (dengan fallback `302` di `/api/download`).
 - **Basarnas Makassar RSS (`makassar.basarnas.go.id/feed`):** saat ini menutup koneksi dari luar; fallback otomatis ke Google News RSS aktif.
