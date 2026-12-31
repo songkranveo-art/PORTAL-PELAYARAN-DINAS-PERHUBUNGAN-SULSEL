@@ -122,6 +122,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highli
 .wt-wave{font-size:11px;font-weight:800;color:var(--text);line-height:1}
 .wt-wind{font-size:9.5px;color:var(--muted);line-height:1}
 .fc3-ico{width:34px;height:34px;display:block;flex:0 0 34px}
+.wt-fb{font-size:20px;line-height:28px;display:inline-block}
 
 /* Summary mini cards symmetry fix */
 .summary-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important}
@@ -681,7 +682,7 @@ body:not(.leaflet-loaded) .leaflet-control-container{display:none}
     <path d="M-180 314 C -40 294, 85 328, 215 308 C 345 288, 465 326, 595 306 C 725 286, 845 322, 975 302 C 1030 294, 1080 308, 1120 304" stroke="#E2FEFD" stroke-opacity="0.68" stroke-width="2.1"/>
   </g>
 </g>
-</svg><canvas class="ph-fx" id="phFx"></canvas></div></div><aside class="summary"><h2>Pembaruan data</h2><p>Nilai kondisi laut diambil melalui sumber BMKG saat halaman dibuka.</p><div class="compass-row"><div class="compass" aria-hidden="true"><i class="needle" id="needle"></i></div><div><div class="live" id="live"><b>●</b> Menyiapkan data BMKG…</div><strong id="windDir">—</strong><div class="sub">arah angin terpantau</div></div></div><div class="wave-tl" id="waveTimeline" hidden aria-label="Prakiraan gelombang 3 jam BMKG"><div class="wave-tl-head"><span>Prakiraan 3 jam</span><b id="waveTlCode">BMKG</b></div><div class="wave-tl-row" id="waveTlRow"></div></div><div class="marine-anim" aria-hidden="true" hidden><span class="sun"></span><span class="boat">⛵</span><span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span></div><div class="summary-stats" aria-label="Ringkasan kondisi laut"><div><small>Lokasi</small><b id="heroLocation">—</b></div><div><small>Gelombang</small><b id="heroWave">— m</b></div><div><small>Cuaca</small><b id="heroWeather">—</b></div><div><small>Status</small><b id="heroStatus">—</b></div></div><p class="summary-note">Cek cuaca, gelombang, dan dokumen resmi sebelum berlayar.</p></aside></section>
+</svg><canvas class="ph-fx" id="phFx"></canvas></div></div><aside class="summary"><h2>Pembaruan data</h2><p>Nilai kondisi laut diambil melalui sumber BMKG saat halaman dibuka.</p><div class="compass-row"><div class="compass" aria-hidden="true"><i class="needle" id="needle"></i></div><div><div class="live" id="live"><b>●</b> Menyiapkan data BMKG…</div><strong id="windDir">—</strong><div class="sub">arah angin terpantau</div></div></div><div class="wave-tl" id="waveTimeline" hidden aria-label="Prakiraan gelombang 3 jam BMKG"><div class="wave-tl-head"><span>Prakiraan 3 jam</span><b id="waveTlCode">BMKG</b></div><div class="wave-tl-row" id="waveTlRow"></div></div><div class="summary-stats" aria-label="Ringkasan kondisi laut"><div><small>Lokasi</small><b id="heroLocation">—</b></div><div><small>Gelombang</small><b id="heroWave">— m</b></div><div><small>Cuaca</small><b id="heroWeather">—</b></div><div><small>Status</small><b id="heroStatus">—</b></div></div><p class="summary-note">Cek cuaca, gelombang, dan dokumen resmi sebelum berlayar.</p></aside></section>
 <section class="services-wrap" id="layanan" aria-label="Layanan"><button class="service-toggle" id="servicesToggle" type="button" aria-expanded="false" aria-controls="servicesGrid"><span class="service-icon st-icon">🧭</span><span class="st-text"><b>Layanan Maritim</b><small>SOS Darurat · Tiket Seaplane · Jadwal Kapal · Peraturan</small></span><span class="st-count">4</span><span class="st-chev" aria-hidden="true">▾</span></button><div class="services" id="servicesGrid" data-open="false"><button class="service" id="sosBtn" type="button"><span class="service-icon">🆘</span><span><b>SOS Darurat Laut</b><small>Fitur verifikasi sedang dikembangkan</small></span><span class="tag">SEGERA HADIR</span></button><button class="service" id="ticketBtn" type="button"><span class="service-icon">🛩️</span><span><b>Tiket Seaplane Sulsel</b><small>Konektivitas udara–laut antarpulau</small></span><span class="tag">SEGERA HADIR</span></button><button class="service" id="scheduleBtn" type="button"><span class="service-icon">🛳️</span><span><b>Jadwal Kapal</b><small>Informasi jadwal layanan pelayaran</small></span><span class="tag">KEMENHUB</span></button><button class="service" id="regulationBtn" type="button"><span class="service-icon">📘</span><span><b>Peraturan Maritim</b><small>Ringkasan regulasi dan dokumen resmi</small></span><span class="tag">JDIH</span></button></div></section>
 <section class="announce-panel" id="pengumuman" aria-labelledby="pengumumanTitle">
   <div class="panel-head"><div><h2 id="pengumumanTitle">📣 Pengumuman Maritim</h2><p class="sub">Info Layanan Masyarakat.</p></div><span class="status amber">Live</span></div>
@@ -849,7 +850,6 @@ const ports=[
 const feederPortNames=new Set(['Pelabuhan Siwa','Pelabuhan Malili','Pelabuhan Bantaeng','Pelabuhan Awerange','Pelabuhan Pattiro Bajo','Pelabuhan Boddia (Galesong)','Pelabuhan Maccini Baji','Pelabuhan Jeneponto','Pelabuhan Benteng Jampea']);
 
 function startMarineMotion(){
-  const box=document.querySelector('.marine-anim');
   const heroPh=document.getElementById('heroPhinisi');
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced)return;
@@ -1058,21 +1058,6 @@ function startMarineMotion(){
     }
     requestAnimationFrame(phFrame);
   }
-
-  if(!box||box.dataset.motion==='on')return;
-  box.dataset.motion='on';
-  const boat=box.querySelector('.boat');
-  const waves=[...box.querySelectorAll('.wave')];
-  const sun=box.querySelector('.sun');
-  let t0=performance.now();
-  function frame(now){
-    const t=(now-t0)/1000;
-    if(boat) boat.style.transform=`translate3d(${Math.sin(t*1.35)*10}px,${Math.sin(t*2.1)*-5}px,0) rotate(${Math.sin(t*1.4)*4}deg)`;
-    waves.forEach((w,i)=>{w.style.transform=`translate3d(${((t*(12+i*5))%34)-14}%,${Math.sin(t*2+i)*1.5}px,0)`});
-    if(sun){sun.style.transform=`translate3d(0,${Math.sin(t*.9)*2}px,0)`;sun.style.opacity=String(.78+Math.sin(t*1.4)*.18)}
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
 }
 
 const $=id=>document.getElementById(id),loc=$('location'); let map,markers={},nearbyMarkers=[],mapReady=false,wx=null,portContactsCache=[];
@@ -1099,10 +1084,22 @@ function meteoName(text){
   if(/cerah/.test(t))return 'clear-day';
   return 'partly-cloudy-day';
 }
+function meteoEmoji(text){
+  const t=String(text||'').toLowerCase();
+  if(/petir|badai/.test(t))return '⛈️';
+  if(/hujan lebat|hujan sangat lebat/.test(t))return '🌧️';
+  if(/hujan/.test(t))return '🌦️';
+  if(/kabut|asap|udara kabur/.test(t))return '🌫️';
+  if(/berawan tebal|mendung/.test(t))return '☁️';
+  if(/cerah berawan|berawan/.test(t))return '⛅';
+  if(/cerah/.test(t))return '☀️';
+  return '⛅';
+}
 function meteoImg(text,cls){
   const url=METEOCONS+meteoName(text)+'.svg';
   const alt=escapeHtml(text||'Cuaca');
-  return '<img class="'+cls+'" src="'+url+'" alt="'+alt+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">';
+  const fb=meteoEmoji(text);
+  return '<img class="'+cls+'" src="'+url+'" alt="'+alt+'" loading="lazy" decoding="async" onerror="const s=document.createElement(\'span\');s.className=\'wt-fb\';s.setAttribute(\'aria-hidden\',\'true\');s.textContent=\''+fb+'\';this.replaceWith(s)">';
 }
 function renderWaveTimeline(x){
   const box=$('waveTimeline'),row=$('waveTlRow'),codeEl=$('waveTlCode');
@@ -1128,7 +1125,7 @@ async function loadWeather(){const place=loc.value;wx=null;$('live').innerHTML='
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)}
 function waShare(m){const url='https://wa.me/?text='+encodeURIComponent(m);if(navigator.share){navigator.share({text:m}).catch(()=>openWa(url,m));return}openWa(url,m)}
 function openWa(url,m){let w=null;try{w=window.open(url,'_blank','noopener')}catch(e){}if(!w){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(()=>toast('Ringkasan disalin ke papan klip')).catch(()=>{window.location.href=url})}else{window.location.href=url}}}
-function share(){const waktu=new Date().toLocaleString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Makassar'}).replace(/\./g,':')+' WITA';const t=`🌊 *Cuaca Maritim ${loc.value}*\nStatus: ${$('status').textContent}\nGelombang: ${$('wave').textContent}\nAngin: ${$('wind').textContent} (${$('windDir').textContent})\nCuaca: ${$('weather').textContent}${wx&&wx.current?'\nArus: '+wx.current.direction+' '+wx.current.knots+' kn':''}${wx&&wx.gust?'\nHembusan: '+wx.gust+' kt':''}${wx&&wx.warning?'\n⚠️ '+wx.warning:''}\nSumber: BMKG\n\n🕒 Dibagikan: ${waktu}\n🔗 Portal Pelayaran: https://dishubsulsel.web.id/`;waShare(t)}
+function share(){const waktu=new Date().toLocaleString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Makassar'}).replace(/\./g,':')+' WITA';const srcText=(wx&&wx.fallback)?'Open-Meteo Marine (cadangan non-BMKG)':('BMKG'+(wx&&wx.bmkgCode?' ('+wx.bmkgCode+')':''));const t=`🌊 *Cuaca Maritim ${loc.value}*\nStatus: ${$('status').textContent}\nGelombang: ${$('wave').textContent}\nAngin: ${$('wind').textContent} (${$('windDir').textContent})\nCuaca: ${$('weather').textContent}${wx&&wx.current?'\nArus: '+wx.current.direction+' '+wx.current.knots+' kn':''}${wx&&wx.gust?'\nHembusan: '+wx.gust+' kt':''}${wx&&wx.warning?'\n⚠️ '+wx.warning:''}\nSumber: ${srcText}\n\n🕒 Dibagikan: ${waktu}\n🔗 Portal Pelayaran: https://dishubsulsel.web.id/`;waShare(t)}
 function kmBetween(a,b,c,d){const r=Math.PI/180,lat=(c-a)*r,lon=(d-b)*r;const q=Math.sin(lat/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(lon/2)**2;return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
 function clearNearbyMarkers(){nearbyMarkers.forEach(m=>m.remove());nearbyMarkers=[]}
 function showNearbyPorts(lat,lng){const nearest=ports.map(p=>({...p,km:kmBetween(lat,lng,p.lat,p.lng)})).sort((a,b)=>a.km-b.km).slice(0,5);const box=$('nearbyResults');box.hidden=false;box.innerHTML=`<p class="nearby-title">5 pelabuhan terdekat dari posisi Anda</p><div class="nearby-list">${nearest.map((p,i)=>`<button class="nearby-port" type="button" data-port="${i}"><span>⚓</span><span><b>${p.name}</b><small>${p.city} · ${p.km<10?p.km.toFixed(1):Math.round(p.km)} km</small></span></button>`).join('')}</div>`;box.querySelectorAll('[data-port]').forEach(btn=>btn.onclick=()=>focusPort(nearest[Number(btn.dataset.port)]));if(map){clearNearbyMarkers();nearest.forEach((p,i)=>{const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],html:'<span style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#42c3f4;border:2px solid white;box-shadow:0 1px 7px #001a; font-size:14px">⚓</span>'})}).addTo(map);m.bindPopup(`<b>${p.name}</b><br>${p.city} · ${p.km<10?p.km.toFixed(1):Math.round(p.km)} km<br><a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Buka rute</a>`);nearbyMarkers.push(m);if(i===0)m.openPopup()});map.flyTo([lat,lng],Math.max(map.getZoom(),9),{duration:.65})}}
