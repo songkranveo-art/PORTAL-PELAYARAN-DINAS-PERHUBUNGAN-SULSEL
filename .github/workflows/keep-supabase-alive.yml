@@ -1,0 +1,46 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Jalan setiap 3 hari pukul 06:00 UTC (14:00 WITA), jauh di bawah batas pause 7 hari.
+    - cron: '0 6 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Supabase database (read-only)
+        env:
+          SECRET_URL: ${{ secrets.SUPABASE_URL }}
+          SECRET_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          SB_URL="${SECRET_URL:-}"
+          SB_KEY="${SECRET_KEY:-}"
+
+          if [ -z "$SB_URL" ] || [ -z "$SB_KEY" ]; then
+            CONFIG_JSON="$(curl -fsSL https://dishubsulsel.web.id/api/config)"
+            SB_URL="$(printf '%s' "$CONFIG_JSON" | jq -r '.supabaseUrl // empty')"
+            SB_KEY="$(printf '%s' "$CONFIG_JSON" | jq -r '.supabaseAnonKey // empty')"
+          fi
+
+          if [ -z "$SB_URL" ] || [ -z "$SB_KEY" ]; then
+            echo "::error::SUPABASE_URL atau SUPABASE_ANON_KEY kosong."
+            exit 1
+          fi
+
+          HTTP_CODE="$(curl -sS -o /dev/null -w '%{http_code}' \
+            -H "apikey: $SB_KEY" \
+            -H "Authorization: Bearer $SB_KEY" \
+            "${SB_URL%/}/rest/v1/announcements?select=id&limit=1")"
+
+          echo "Supabase ping HTTP status: $HTTP_CODE"
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            echo "::error::Ping Supabase gagal (HTTP $HTTP_CODE)."
+            exit 1
+          fi
