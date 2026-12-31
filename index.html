@@ -125,8 +125,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highli
 .wt-fb{font-size:20px;line-height:28px;display:inline-block}
 
 /* Unified dark-glass map toolbar, legend & basemap polish */
-#peta .map-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
-#peta .map-tools .nearby-btn,#peta .map-tools .port-download{margin:0;min-height:42px;padding:8px 10px;border-radius:12px;border:1px solid rgba(154,230,247,.26);background:rgba(10,48,74,.62);color:var(--text);font-size:12.5px;font-weight:700;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:none;backdrop-filter:blur(6px);transition:border-color .18s ease,background .18s ease,transform .15s ease}
+#peta .map-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+#peta .map-tools .nearby-btn,#peta .map-tools .port-download{margin:0;width:100%;min-width:0;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid rgba(154,230,247,.26);background:rgba(10,48,74,.62);color:var(--text);font-size:13px;font-weight:700;line-height:1.25;white-space:normal!important;overflow-wrap:break-word;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:none;backdrop-filter:blur(6px);transition:border-color .18s ease,background .18s ease,transform .15s ease}
 #peta .map-tools .nearby-btn:hover,#peta .map-tools .port-download:hover{border-color:rgba(99,229,225,.65);background:rgba(20,84,122,.72);color:#fff}
 #peta .map-tools .port-download.on,#peta .map-tools .port-download[aria-expanded="true"]{border-color:var(--cyan);background:rgba(66,195,244,.22);color:var(--cyan);box-shadow:0 0 0 1px rgba(99,229,225,.25)}
 #peta .map-tools .nearby-status{grid-column:1/-1;text-align:left;font-size:12px;color:var(--muted);padding:2px 2px 0}
@@ -134,7 +134,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highli
 .map-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .map-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1.5px solid rgba(255,255,255,.85)}
 .map-legend i.lg-ok{background:#4ce0a4}.map-legend i.lg-warn{background:#ffd166}.map-legend i.lg-red{background:#ff8191}.map-legend i.lg-port{background:#148ec2;border-color:#7cf4e8}.map-legend i.lg-big{background:#ff7a45;border-color:#ffcf5b}.map-legend i.lg-gps{background:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.35)}
-@media(max-width:680px){#peta .map-tools{grid-template-columns:repeat(2,minmax(0,1fr))}#peta .map-tools .nearby-btn,#peta .map-tools .port-download{font-size:12px;padding:8px}}
+@media(max-width:680px){#peta .map-tools{gap:7px}#peta .map-tools .nearby-btn,#peta .map-tools .port-download{font-size:12px;padding:8px 9px;min-height:44px}}
 
 /* Summary mini cards symmetry fix */
 .summary-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important}
