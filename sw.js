@@ -1,5 +1,5 @@
 // Service worker — Portal Pelayaran & Cuaca Maritim Sulsel
-const CACHE = 'maritim-sulsel-v34';
+const CACHE = 'maritim-sulsel-v35';
 const SHELL = [
   '/',
   '/index.html',
@@ -7,8 +7,7 @@ const SHELL = [
   '/icons/icon-192.png',
   '/assets/logo-sulsel.webp',
   '/assets/logo-dishub.webp',
-  '/assets/emblem-sulsel.webp',
-  '/assets/maritime-boat-cutout-glow.webp'
+  '/assets/emblem-sulsel.webp'
 ];
 
 self.addEventListener('install', (e) => {
