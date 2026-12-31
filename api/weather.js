@@ -44,6 +44,88 @@ function statusFor(meters) {
   return { label: 'AMAN', tone: 'green', note: 'Kondisi rendah/tenang — tetap pantau pembaruan.' };
 }
 
+const COORDS = {
+  'Perairan Makassar': [-5.18, 119.30],
+  'Perairan Barru': [-4.44, 119.62],
+  'Perairan Pangkep': [-4.75, 119.35],
+  'Selat Makassar bagian selatan': [-5.75, 118.60],
+  'Teluk Bone': [-4.30, 120.70],
+  'Perairan Bulukumba': [-5.95, 120.35],
+  'Perairan Laut Jeneponto': [-5.70, 119.78],
+  'Perairan Bone': [-4.30, 120.55],
+  'Perairan Luwu (Luwu Timur)': [-2.80, 120.95],
+  'Perairan Kep. Selayar': [-6.30, 120.60],
+  'Pelabuhan Soekarno Hatta - Makassar': [-5.129, 119.405],
+  'Pelabuhan Garongkong - Barru': [-4.418, 119.616],
+  'Pelabuhan Nusantara - Pare Pare': [-4.013, 119.623],
+  'Pelabuhan Bajoe - Bone': [-4.533, 120.363],
+  'Pelabuhan Bira - Bulukumba': [-5.605, 120.456],
+  'Pelabuhan Pamatata - Selayar': [-6.122, 120.463],
+  'Pelabuhan Maccini Baji - Pangkep': [-4.7747778, 119.4923889],
+};
+
+const COMPASS_DIRS = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
+function degToDirection(deg) {
+  if (!Number.isFinite(deg)) return 'Tidak diketahui';
+  return COMPASS_DIRS[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+}
+
+function wmoWeather(code) {
+  if (code === 0) return 'Cerah';
+  if (code === 1 || code === 2) return 'Cerah Berawan';
+  if (code === 3) return 'Berawan Tebal';
+  if (code === 45 || code === 48) return 'Berawan';
+  if ((code >= 51 && code <= 61) || code === 80) return 'Hujan Ringan';
+  if ((code >= 63 && code <= 65) || code === 81) return 'Hujan Sedang';
+  if (code === 82) return 'Hujan Lebat';
+  if (code >= 95) return 'Petir';
+  return 'Berawan';
+}
+
+async function fetchOpenMeteoFallback(location, sourceUrl) {
+  const pair = COORDS[location];
+  if (!pair) throw new Error('Koordinat lokasi tidak tersedia.');
+  const [lat, lon] = pair;
+  const marineUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=wave_height,wave_direction,wave_period,ocean_current_velocity,ocean_current_direction`;
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,relative_humidity_2m,weather_code&wind_speed_unit=kn&timezone=Asia%2FMakassar`;
+
+  const [marineRes, wxRes] = await Promise.all([
+    fetchWithTimeout(marineUrl, { headers: { 'User-Agent': 'Portal-Cuaca-Sulsel/1.0' } }, 5000),
+    fetchWithTimeout(weatherUrl, { headers: { 'User-Agent': 'Portal-Cuaca-Sulsel/1.0' } }, 5000),
+  ]);
+  if (!marineRes.ok || !wxRes.ok) throw new Error('Open-Meteo tidak tersedia.');
+  const marine = await marineRes.json();
+  const wx = await wxRes.json();
+  const mc = marine && marine.current ? marine.current : {};
+  const wc = wx && wx.current ? wx.current : {};
+
+  if (typeof mc.wave_height !== 'number' || typeof wc.wind_speed_10m !== 'number') {
+    throw new Error('Data Open-Meteo tidak lengkap.');
+  }
+  const waveMeters = Math.round(mc.wave_height * 10) / 10;
+  const currentKnots = typeof mc.ocean_current_velocity === 'number'
+    ? Math.round((mc.ocean_current_velocity / 1.852) * 10) / 10
+    : null;
+
+  return {
+    location,
+    sourceUrl,
+    source: 'Open-Meteo Marine',
+    fallback: true,
+    fetchedAt: new Date().toISOString(),
+    wave: { meters: waveMeters, category: category(waveMeters) },
+    wind: { direction: degToDirection(wc.wind_direction_10m), knots: Math.round(wc.wind_speed_10m) },
+    weather: wmoWeather(wc.weather_code),
+    temperature: typeof wc.temperature_2m === 'number' ? Math.round(wc.temperature_2m) : null,
+    humidity: typeof wc.relative_humidity_2m === 'number' ? Math.round(wc.relative_humidity_2m) : null,
+    period: typeof mc.wave_period === 'number' ? `Periode gelombang ${mc.wave_period.toFixed(1)} dtk` : null,
+    gust: typeof wc.wind_gusts_10m === 'number' ? Math.round(wc.wind_gusts_10m) : null,
+    current: currentKnots != null ? { direction: degToDirection(mc.ocean_current_direction), knots: currentKnots } : null,
+    warning: null,
+    status: statusFor(waveMeters),
+  };
+}
+
 function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -56,7 +138,7 @@ module.exports = async (req, res) => {
   if (!sourceUrl) return res.status(400).json({ error: 'Lokasi tidak didukung.' });
 
   try {
-    const response = await fetchWithTimeout(sourceUrl, { headers: { 'User-Agent': 'Portal-Cuaca-Sulsel/1.0' } }, 8000);
+    const response = await fetchWithTimeout(sourceUrl, { headers: { 'User-Agent': 'Portal-Cuaca-Sulsel/1.0' } }, 4500);
     if (!response.ok) throw new Error(`BMKG returned ${response.status}`);
     const text = cleanHtml(await response.text());
     const waveMatch = text.match(/Gelombang\s+([0-9]+(?:[.,][0-9]+)?)\s*m\s*(Tenang|Rendah|Sedang|Tinggi|Sangat Tinggi|Ekstrem)?/i);
@@ -73,7 +155,7 @@ module.exports = async (req, res) => {
     const status = statusFor(waveMeters);
     res.setHeader('Cache-Control', 'public, s-maxage=900, max-age=300');
     return res.status(200).json({
-      location, sourceUrl, fetchedAt: new Date().toISOString(),
+      location, sourceUrl, source: 'BMKG Maritim', fallback: false, fetchedAt: new Date().toISOString(),
       wave: { meters: waveMeters, category: waveMatch[2]?.toUpperCase() || category(waveMeters) },
       wind: { direction: windMatch[1].trim(), knots: Number(windMatch[2]) },
       weather: weatherMatch?.[1] || 'Lihat sumber BMKG',
@@ -86,6 +168,12 @@ module.exports = async (req, res) => {
       status,
     });
   } catch (error) {
-    return res.status(502).json({ error: 'Data BMKG sementara belum dapat diperbarui.' });
+    try {
+      const backup = await fetchOpenMeteoFallback(location, sourceUrl);
+      res.setHeader('Cache-Control', 'public, s-maxage=600, max-age=300');
+      return res.status(200).json(backup);
+    } catch (fallbackError) {
+      return res.status(502).json({ error: 'Data cuaca maritim sementara belum dapat diperbarui.' });
+    }
   }
 };
