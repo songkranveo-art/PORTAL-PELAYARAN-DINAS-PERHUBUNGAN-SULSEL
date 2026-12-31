@@ -10,7 +10,14 @@ function firstProperty(properties = {}, patterns) {
 
 module.exports = async (req, res) => {
   try {
-    const upstream = await fetch(SOURCE, { headers: { 'User-Agent': 'Portal-Cuaca-Sulsel/1.0' } });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    let upstream;
+    try {
+      upstream = await fetch(SOURCE, { headers: { 'User-Agent': 'Portal-Cuaca-Sulsel/1.0' }, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
     if (!upstream.ok) throw new Error(`Source returned ${upstream.status}`);
     const payload = await upstream.json();
     const ports = (payload.features || [])

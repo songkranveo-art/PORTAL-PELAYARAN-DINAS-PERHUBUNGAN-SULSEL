@@ -33,17 +33,20 @@ create policy "Public read announcement files"
 drop policy if exists "Admin upload announcement files" on storage.objects;
 create policy "Admin upload announcement files"
   on storage.objects for insert
+  to authenticated
   with check (bucket_id = 'announcement-files' and public.is_admin());
 
 drop policy if exists "Admin update announcement files" on storage.objects;
 create policy "Admin update announcement files"
   on storage.objects for update
+  to authenticated
   using (bucket_id = 'announcement-files' and public.is_admin())
   with check (bucket_id = 'announcement-files' and public.is_admin());
 
 drop policy if exists "Admin delete announcement files" on storage.objects;
 create policy "Admin delete announcement files"
   on storage.objects for delete
+  to authenticated
   using (bucket_id = 'announcement-files' and public.is_admin());
 
 -- Cek hasil:

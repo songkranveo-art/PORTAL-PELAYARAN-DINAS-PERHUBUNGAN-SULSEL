@@ -91,6 +91,7 @@ grant execute on function public.is_admin() to authenticated;
 drop policy if exists "Admin baca daftar admin" on public.admin_users;
 create policy "Admin baca daftar admin"
   on public.admin_users for select
+  to authenticated
   using (public.is_admin());
 
 -- ------------------------------------------------------------
@@ -190,21 +191,25 @@ drop policy if exists "Authenticated manage port contacts" on public.port_contac
 drop policy if exists "Admin kelola jadwal" on public.ship_schedules;
 create policy "Admin kelola jadwal"
   on public.ship_schedules for all
+  to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Admin kelola laporan" on public.reports;
 create policy "Admin kelola laporan"
   on public.reports for all
+  to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Admin kelola pengumuman" on public.announcements;
 create policy "Admin kelola pengumuman"
   on public.announcements for all
+  to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Admin kelola kontak" on public.port_contacts;
 create policy "Admin kelola kontak"
   on public.port_contacts for all
+  to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
 -- ============================================================

@@ -34,12 +34,18 @@ function normalize(text) {
 
 async function ask(params) {
   const url = ENDPOINT + '?' + params;
-  const response = await fetch(url, { headers: { 'User-Agent': 'Portal-Maritim-Sulsel/1.0' } });
-  if (!response.ok) throw new Error('BMKG ' + response.status);
-  const json = await response.json();
-  const rows = json && Array.isArray(json.data) ? json.data : [];
-  if (!rows.length) throw new Error('Data prakiraan kosong.');
-  return rows;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(url, { headers: { 'User-Agent': 'Portal-Maritim-Sulsel/1.0' }, signal: controller.signal });
+    if (!response.ok) throw new Error('BMKG ' + response.status);
+    const json = await response.json();
+    const rows = json && Array.isArray(json.data) ? json.data : [];
+    if (!rows.length) throw new Error('Data prakiraan kosong.');
+    return rows;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function cocok(rows, field, value) {
@@ -95,7 +101,7 @@ function groupByDay(slots) {
 module.exports = async (req, res) => {
   const query = req.query || {};
   const location = query.location || 'Perairan Makassar';
-  const area = AREAS[location];
+  const area = Object.prototype.hasOwnProperty.call(AREAS, location) ? AREAS[location] : null;
   const adm4 = query.adm4 || (area && area.adm4) || null;
   const adm2 = query.adm2 || (area && area.adm2) || null;
   if (!adm4 && !adm2) return res.status(400).json({ error: 'Lokasi tidak didukung.' });

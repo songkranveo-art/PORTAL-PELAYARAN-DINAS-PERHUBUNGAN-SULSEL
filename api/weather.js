@@ -44,13 +44,19 @@ function statusFor(meters) {
   return { label: 'AMAN', tone: 'green', note: 'Kondisi rendah/tenang — tetap pantau pembaruan.' };
 }
 
+function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+}
+
 module.exports = async (req, res) => {
   const location = req.query?.location || 'Perairan Makassar';
-  const sourceUrl = SOURCES[location];
+  const sourceUrl = Object.prototype.hasOwnProperty.call(SOURCES, location) ? SOURCES[location] : null;
   if (!sourceUrl) return res.status(400).json({ error: 'Lokasi tidak didukung.' });
 
   try {
-    const response = await fetch(sourceUrl, { headers: { 'User-Agent': 'Portal-Cuaca-Sulsel/1.0' } });
+    const response = await fetchWithTimeout(sourceUrl, { headers: { 'User-Agent': 'Portal-Cuaca-Sulsel/1.0' } }, 8000);
     if (!response.ok) throw new Error(`BMKG returned ${response.status}`);
     const text = cleanHtml(await response.text());
     const waveMatch = text.match(/Gelombang\s+([0-9]+(?:[.,][0-9]+)?)\s*m\s*(Tenang|Rendah|Sedang|Tinggi|Sangat Tinggi|Ekstrem)?/i);

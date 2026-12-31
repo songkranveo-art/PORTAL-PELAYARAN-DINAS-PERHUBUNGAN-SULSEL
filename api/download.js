@@ -17,17 +17,23 @@ const SOURCES = {
   },
 };
 
+function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+}
+
 module.exports = async (req, res) => {
   const file = req.query?.file;
-  const source = SOURCES[file];
+  const source = Object.prototype.hasOwnProperty.call(SOURCES, file) ? SOURCES[file] : null;
   if (!source) {
     return res.status(404).send('Dokumen tidak ditemukan.');
   }
 
   try {
-    const response = await fetch(source.url, {
+    const response = await fetchWithTimeout(source.url, {
       headers: { 'User-Agent': 'Portal-Cuaca-Dishub-Sulsel/1.0' },
-    });
+    }, 12000);
     if (!response.ok) {
       return res.status(502).send('Dokumen BMKG sedang tidak dapat diambil.');
     }

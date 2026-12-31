@@ -64,12 +64,18 @@ function shape(item, kind) {
 }
 
 async function grab(file) {
-  const response = await fetch(BASE + file, { headers: { 'User-Agent': 'Portal-Maritim-Sulsel/1.0' } });
-  if (!response.ok) throw new Error('BMKG ' + response.status);
-  const json = await response.json();
-  const box = json && json.Infogempa ? json.Infogempa.gempa : null;
-  if (!box) return [];
-  return Array.isArray(box) ? box : [box];
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(BASE + file, { headers: { 'User-Agent': 'Portal-Maritim-Sulsel/1.0' }, signal: controller.signal });
+    if (!response.ok) throw new Error('BMKG ' + response.status);
+    const json = await response.json();
+    const box = json && json.Infogempa ? json.Infogempa.gempa : null;
+    if (!box) return [];
+    return Array.isArray(box) ? box : [box];
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function severity(quake) {

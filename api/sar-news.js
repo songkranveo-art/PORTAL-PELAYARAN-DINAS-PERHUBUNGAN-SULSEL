@@ -5,7 +5,10 @@ function clean(value='') { return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$
 function tag(item, name) { const match=item.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)<\\/${name}>`,'i')); return clean(match?.[1]||''); }
 module.exports = async (req,res) => {
   try {
-    const response=await fetch(FEED,{headers:{'User-Agent':'Portal-Pelayaran-Sulsel/1.0'}});
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),8000);
+    let response;
+    try{response=await fetch(FEED,{headers:{'User-Agent':'Portal-Pelayaran-Sulsel/1.0'},signal:controller.signal})}finally{clearTimeout(timer)}
     if(!response.ok) throw new Error('Feed unavailable');
     const xml=await response.text();
     const all=[...xml.matchAll(/<item[\s\S]*?<\/item>/gi)].map(m=>m[0]).map(item=>({title:tag(item,'title'),url:tag(item,'link'),date:tag(item,'pubDate'),summary:tag(item,'description')}));
